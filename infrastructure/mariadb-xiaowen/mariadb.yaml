@@ -85,7 +85,7 @@ spec:
   #   logLevel: debug
 
   storage:
-    size: 80Gi
+    size: 120Gi
     storageClassName: topolvm
 
   tls:
