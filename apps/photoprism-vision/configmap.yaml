@@ -10,32 +10,22 @@ data:
   # Engine: ollama, Service.Uri: http://ollama.ai.svc.cluster.local:11434/api/generate
   # Engine: openai, Service.Uri: http://llamacpp.ai.svc.cluster.local:8080/v1/responses
   vision.yml: |
+    # Keep prompts short for Gemma 4: long constraint lists get echoed back
+    # into the output. Omitted Prompt/System fall back to engine defaults.
     Models:
     - Type: labels
       Model: gemma4:26b-a4b
       Engine: openai
       Run: auto
-      Prompt: |
-        Analyze the image and return JSON label objects with name, confidence (0-1), and topicality (0-1):
-        - Return AT MOST 3 labels.
-        - Each label name MUST be a single-word noun in canonical singular form.
-        - Do NOT repeat the same label name more than once.
-        - Do NOT add any fields other than name, confidence, topicality.
-        - Do NOT output any text before or after the JSON.
       Service:
         Uri: https://llm.mmontes-internal.duckdns.org/v1/responses
     - Type: caption
       Model: gemma4:26b-a4b
       Engine: openai
       Run: auto
-      System: You are an image captioning assistant.
-      Prompt: |
-        Write one or two concise sentences that describe the main subject, key actions, and setting of the image:
-        - Describe only what is clearly visible in the image; do not invent names, ages, or backstories.
-        - Use natural, fluent language without bullet points or lists.
-        - Do NOT start with phrases like "The image shows" or "In this picture".
-        - Do NOT mention camera settings, image quality, filters, or art style unless they are essential to understanding the content.
-        - Do NOT include quotation marks around the caption.
-        - Respond with the caption text only, and nothing else.
+      Prompt: >
+        Create a caption with exactly one sentence in the active voice that
+        describes the main visual content. Begin with the main subject and
+        clear action. Avoid text formatting, meta-language, and filler words.
       Service:
         Uri: https://llm.mmontes-internal.duckdns.org/v1/responses
