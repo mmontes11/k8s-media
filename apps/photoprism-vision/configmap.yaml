@@ -4,11 +4,7 @@ metadata:
   name: photoprism-vision
 # See: 
 # https://docs.photoprism.app/user-guide/ai/ollama-models/#configuration-examples
-# https://github.com/photoprism/photoprism/discussions/5372
-# https://github.com/ggml-org/llama.cpp/pull/19720
 data:
-  # Engine: ollama, Service.Uri: http://ollama.ai.svc.cluster.local:11434/api/generate
-  # Engine: openai, Service.Uri: http://llamacpp.ai.svc.cluster.local:8080/v1/responses
   vision.yml: |
     # Keep prompts short for Gemma 4: long constraint lists get echoed back
     # into the output. Omitted Prompt/System fall back to engine defaults.
