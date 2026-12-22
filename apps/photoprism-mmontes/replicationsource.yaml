@@ -18,8 +18,8 @@ spec:
     copyMethod: Direct
     moverResources:
       requests:
-        cpu: 200m
-        memory: 1.5Gi
+        cpu: 250m
+        memory: 2Gi
       limits:
         memory: 4Gi
     cacheCapacity: 10Gi
